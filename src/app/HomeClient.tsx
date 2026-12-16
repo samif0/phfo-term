@@ -99,7 +99,8 @@ export default function HomeClient({ admin }: { admin: boolean }) {
           <Buttons onClick={() => setMenuOpen(false)} />
         </div>
       )}
-      <section className="flex flex-col items-center justify-end min-h-screen pb-16 md:pb-20">
+      {/* Below sm the hero is sized to the small viewport and padded so the buttons clear browser toolbars and the fixed footer. */}
+      <section className="flex flex-col items-center justify-end min-h-screen max-sm:min-h-svh pb-24 sm:pb-16 md:pb-20">
         {!showNav && (
           <>
             <button
@@ -112,7 +113,8 @@ export default function HomeClient({ admin }: { admin: boolean }) {
               </svg>
               <span className="scroll-hint__label">scroll up for more info</span>
             </button>
-            <div className="flex justify-center gap-4">
+            {/* Four buttons in a row do not fit a phone, so below sm they sit in a 2x2 grid. */}
+            <div className="grid w-full max-w-xs grid-cols-2 gap-x-4 sm:flex sm:w-auto sm:max-w-none sm:justify-center sm:gap-4">
               <Buttons />
             </div>
           </>
