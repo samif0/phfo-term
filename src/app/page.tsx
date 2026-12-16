@@ -8,7 +8,8 @@ export default async function Home() {
   return (
     <>
       <HomeBackground />
-      <div className="fixed top-4 right-4 z-50 flex flex-col items-center gap-2">
+      {/* Pinned from sm up. On phones it scrolls away with the hero so it cannot cover the about box. */}
+      <div className="absolute sm:fixed top-4 right-4 z-50 flex flex-col items-center gap-2">
         <Image
           src="/images/pixelated-sami.png"
           alt="Sami"
