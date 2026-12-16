@@ -43,17 +43,54 @@ html {
     }
   }
 
-@keyframes blink {
+/* Home page hint: a labelled, bobbing arrow that also jumps to the about box when clicked. */
+@keyframes scroll-hint-bob {
   0%, 100% {
-    opacity: 1;
+    transform: translateY(0);
   }
   50% {
-    opacity: 0;
+    transform: translateY(-8px);
   }
 }
 
-.blink {
-  animation: blink 1s step-start infinite;
+.scroll-hint {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  font-size: 1rem;
+  letter-spacing: 0.025em;
+  background: rgb(var(--background-rgb) / 0.6);
+  backdrop-filter: blur(4px);
+}
+
+.scroll-hint__arrow {
+  width: 2.25rem;
+  height: 2.25rem;
+  animation: scroll-hint-bob 1.1s ease-in-out infinite;
+}
+
+.scroll-hint__label {
+  text-decoration: underline dotted;
+  text-underline-offset: 0.3em;
+}
+
+.scroll-hint:hover .scroll-hint__label,
+.scroll-hint:focus-visible .scroll-hint__label {
+  text-decoration-style: solid;
+}
+
+.scroll-hint:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-hint__arrow {
+    animation: none;
+  }
 }
 
 /* A precise dot and quiet halo; movement itself never eases or trails. */
